@@ -10,7 +10,7 @@ const {
 }=require("../Controllers/StudentController");
 
 
-router.get("/",protect,getStudents);
+router.get("/:id",protect,getStudents);
 router.post("/",protect,addStudent);
 router.put("/:id",protect,updateStudent);
 router.delete("/:id",protect,deleteStudent);

@@ -1,12 +1,14 @@
 const jwt=require("jsonwebtoken");
 const User=require("../Models/User");
-const protect=async(req,res,next)=>{
+const protect=async(req,res,next)=>
+{
 
-    let token;
-    if(
-        req.headers.authorization &&
-        req.headers.authorization.startsWith("Bearer")
-    ) {
+     let token;
+      if(
+        req.headers.authorization &&req.headers.authorization.startsWith("Bearer")) 
+        
+         
+    {
         try{
             token=req.headers.authorization.split(" ")[1];
             const decoded=jwt.verify(token,process.env.JWT_SECRET);   
@@ -25,6 +27,6 @@ const protect=async(req,res,next)=>{
             message:"not auth, no token"
         });
     }
-};
+}; 
 
 module.exports=protect;

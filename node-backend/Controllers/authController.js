@@ -34,12 +34,12 @@ const registerUser = async (req, res) =>
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
-
     const user = await User.create({
       name,
       email,
       password: hashedPassword,
     });
+    
 
     res.status(201).json({
       message: "User registered successfully",
@@ -94,6 +94,7 @@ const loginUser = async (req, res) => {
     });
   }
 };
+
 
 module.exports = {
   registerUser,
